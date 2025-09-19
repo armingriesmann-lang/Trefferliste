@@ -1,0 +1,25 @@
+{
+  "name": "Trefferliste",
+  "short_name": "Trefferliste",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1e7a34",
+  "description": "Offline Trefferliste (Ziele 1–50) mit 3 Pfeilen und Out, Summierung & Verlauf.",
+  "lang": "de",
+  "icons": [
+    {
+      "src": "icon/BrowserIcon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon/BrowserIcon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
+
+
+

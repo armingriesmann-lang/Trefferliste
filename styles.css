@@ -1,0 +1,197 @@
+/* ====== Basis ====== */
+:root{
+  --bg:#ffffff; /* Umrandung Liste */
+  --text:#155021; /* Text allgemein */
+  --brand:#ffffff;
+  --brand-soft:#00ff0d; /* Ankreuzen */
+  --border:#7c521b; /* Umrandung dünn */
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* ====== Head-Bereich ====== */
+.head-hero {
+  position: relative;
+  width: 100%;
+  height: clamp(120px, 22vw, 240px);
+  background-image: url("icon/Head-Hintergrund.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--border);
+}
+.head-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255,255,255,0.25));
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* fixes Logo im Head-Bereich – klassischer „Karten“-Look + SCHWEBEN */
+.app-logo {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  width: clamp(56px, 10vw, 96px);
+  height: auto;
+  
+  
+  padding: 6px;
+  z-index: 2;
+
+  /* sanftes Schweben */
+  animation: logo-float 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes logo-float {
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+  100%{transform:translateY(0)}
+}
+
+/* Beschriftung direkt unter dem Logo, leicht mitschwimmend */
+.logo-caption {
+  position: absolute;
+  left: 14px;
+  top: calc(14px + clamp(56px, 10vw, 96px) + 6px);
+  z-index: 2;
+  color: #442b0e;
+  font-weight: 800;
+  letter-spacing: .3px;
+  line-height: 1.1;
+  font-size: clamp(14px, 2.6vw, 20px);
+  text-shadow: 0 1px 2px rgba(255,255,255,0.8), 0 0 2px rgba(255,255,255,0.8);
+
+  animation: caption-float 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Barrierefreiheit: Bewegung reduzieren respektieren */
+@media (prefers-reduced-motion: reduce){
+  .app-logo,.logo-caption{animation:none !important; transform:none !important;}
+}
+
+/* ====== Topbar / Buttons ====== */
+.topbar{
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  padding: .75rem 1rem;
+  border-bottom:1px solid var(--border);
+  background:#c2dbc6;
+}
+.topbar h1{
+  font-size:1.15rem;
+  margin:0;
+  color:#000000;
+}
+.actions{ display:flex; flex-wrap:wrap; gap:.5rem; margin-left:auto; }
+
+.btn{
+  appearance:none; 
+  border:1px solid var(--border); 
+  background:#fff; 
+  color:var(--text);
+  padding:.55rem .8rem; 
+  border-radius:.8rem; 
+  cursor:pointer; 
+  font-weight:600;
+}
+.btn:hover{ 
+    border-color:#ffffff;
+    background:#00ff2a;
+   }
+.btn-primary{ /* Button Neuer Parcour */
+    background:#ffffff;
+    border-color:#000000;
+    color:#186918; 
+  }
+.btn-accent{ /* Button Speichern */
+    background:#ffffff;
+    border-color:#000000;
+    color:#186918; 
+    }
+
+/* ====== Hauptbereich ====== */
+main#view-container{ padding:1rem; }
+
+.card{
+  background:#c2dbc6; 
+  border:1px solid var(--border); 
+  border-radius:1rem; padding:1rem; 
+  max-width:1000px; 
+  margin:0 auto;
+}
+.toolbar{
+  display:flex; 
+  gap:.75rem; 
+  align-items:center; 
+  margin-bottom:.5rem; 
+  flex-wrap:wrap;
+}
+.toolbar .name{ 
+  font-weight:700;
+ }
+.notice{ 
+  color:#fc0000; 
+  font-weight:600; 
+}
+
+.table-wrap{ overflow:auto; border:1px solid var(--border); border-radius:.75rem; }
+
+.grid{ width:100%; border-collapse:collapse; }
+.grid th, .grid td{ border-bottom:1px solid var(--border); padding:.5rem .6rem; text-align:center; }
+.grid thead th{ background:#ffffff; font-weight:700; }
+.sticky-col{ position:sticky; left:0; background:#ffffff; z-index:1; }
+
+.row-label{ font-weight:700; text-align:left; }
+
+/* ====== Auswahl-Knöpfe (mit X-Markierung) ====== */
+.choice-group,.choice-single{ display:flex; gap:.4rem; justify-content:center; }
+.choice{
+  min-width: 3rem;
+  padding:.4rem .5rem; border:1px solid var(--border); background:#fff; border-radius:.6rem; cursor:pointer; font-weight:700;
+}
+.choice .xmark{ display:none; font-weight:900; margin-left:.3rem; }
+.choice.selected .xmark{ display:inline; }
+.choice.selected{
+  background: var(--brand-soft);
+  border-color:#ffffff;
+  color:#ffffff;
+}
+
+/* Gesamtpunkte-Zeile */
+.total-row{
+  display:flex; justify-content:space-between; align-items:center; gap:1rem;
+  padding:.75rem; margin-top:.75rem; border:1px dashed var(--border); border-radius:.75rem;
+}
+.total-row .sum{ font-weight:900; font-size:1.2rem; color:#0a2f18; }
+
+/* Listen */
+.list{ display:flex; flex-direction:column; gap:.5rem; }
+.item{
+  display:flex; justify-content:space-between; align-items:center; gap:.75rem;
+  padding:.6rem .75rem; border:1px solid var(--border); border-radius:.75rem; background:#fff;
+}
+.item h3{ margin:.1rem 0; }
+.item small{ color:#ffffff; }
+
+/* Footer */
+.footer{ 
+  padding:1rem; 
+  text-align:center; 
+  color:#ffffff; /* Unterster Text */
+}
+
+
+
+

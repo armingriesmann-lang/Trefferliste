@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#1e7a34">
+  <title>Trefferliste</title>
+
+  <!-- WICHTIG: CSS-Link mit Cache-Buster -->
+  <link rel="stylesheet" href="./styles.css?v=1001">
+
+  <!-- Manifest danach -->
+  <link rel="manifest" href="./manifest.webmanifest">
+</head>
+
+<body>
+
+  <!-- Head-Bereich mit Hintergrund, SCHWEBENDEM Logo und Beschriftung -->
+  <div class="head-hero" role="img" aria-label="Trefferliste">
+    <img id="app-logo" class="app-logo" src="icon/Logo.png" alt="Logo">
+    <div class="logo-caption">Trefferliste</div>
+  </div>
+
+  <!-- Topbar mit Haupt-Buttons -->
+  <header class="topbar">
+    <nav class="actions">
+      <button id="btn-current" class="btn">Aktueller Parcour</button>
+      <button id="btn-new" class="btn btn-primary">Neuer&nbsp;Parcour</button>
+      <button id="btn-save" class="btn btn-accent">Speichern</button>
+      <button id="btn-history" class="btn">Gespielte Parcour&#39;s</button>
+      <button id="btn-edit-list" class="btn">Parcours bearbeiten</button>
+    </nav>
+  </header>
+
+  <main id="view-container"></main>
+
+  <footer class="footer">
+    <small>Offline-fähig • Weiß &amp; Grün • v10-hotfix (Logo schwebt + Caption)</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
